@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>你家孩子是哪种学习型？12题测一测</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --mint:#0fbfa8;--teal:#087f73;--deep:#064e46;--bg:#eefaf6;
+    --cream:#fff8ec;--peach:#ff9a62;--coral:#ff6b6b;--ink:#173a36;--muted:#6b8a85;
+    --card:#ffffff;--line:#d9efe8;--shadow:0 18px 45px rgba(6,78,70,.14);
+  }
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+    background:
+      radial-gradient(560px 380px at 8% -5%, rgba(15,191,168,.28), transparent 62%),
+      radial-gradient(520px 360px at 105% 8%, rgba(255,154,98,.30), transparent 60%),
+      linear-gradient(180deg,#e7f8f2 0%,#f7fffb 52%,#fff8ec 100%);
+    color:var(--ink);min-height:100vh;padding:18px 14px 36px;
+  }
+  .wrap{max-width:520px;margin:0 auto}
+  .top{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 14px;color:var(--teal);font-size:13px;font-weight:700;letter-spacing:.04em}
+  .badge{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px;box-shadow:0 6px 18px rgba(6,78,70,.07)}
+  .hero{
+    position:relative;overflow:hidden;background:linear-gradient(145deg,#0fbfa8,#087f73 58%,#064e46);
+    color:#fff;border-radius:30px;padding:30px 24px 26px;box-shadow:var(--shadow);
+  }
+  .hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.13)}
+  .hero:before{width:190px;height:190px;right:-70px;top:-80px}
+  .hero:after{width:110px;height:110px;right:58px;bottom:-72px;background:rgba(255,200,140,.28)}
+  .eyebrow{position:relative;z-index:1;display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);padding:6px 11px;border-radius:999px;font-size:12.5px;font-weight:700}
+  h1{position:relative;z-index:1;font-size:34px;line-height:1.18;letter-spacing:.01em;margin:16px 0 12px}
+  h1 .hl{color:#ffe1a8}
+  .sub{position:relative;z-index:1;font-size:15.5px;line-height:1.75;color:#e5fff8;max-width:430px}
+  .types{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+  .type-chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.20);backdrop-filter:blur(4px);border-radius:16px;padding:12px 13px;font-size:14px;line-height:1.45}
+  .type-chip b{display:block;font-size:16px;margin-bottom:2px}
+  .card{background:var(--card);border:1px solid rgba(217,239,232,.9);border-radius:26px;box-shadow:var(--shadow);padding:22px 20px;margin-top:16px}
+  .start-note{display:flex;gap:12px;align-items:flex-start;background:var(--cream);border:1px dashed #f2c48d;border-radius:18px;padding:14px 15px;font-size:14px;line-height:1.7;color:#6a4a22}
+  .btn{
+    appearance:none;border:0;cursor:pointer;width:100%;border-radius:999px;padding:16px 20px;
+    background:linear-gradient(90deg,#ff9a62,#ff6b6b);color:#fff;font-size:17px;font-weight:800;letter-spacing:.03em;
+    box-shadow:0 12px 26px rgba(255,107,107,.30);transition:transform .18s ease,box-shadow .18s ease,opacity .18s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn.secondary{background:#e9f7f3;color:var(--teal);box-shadow:none;border:1px solid var(--line)}
+  .btn.ghost{background:transparent;color:var(--muted);box-shadow:none;font-size:14px;padding:12px}
+  .meta{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12.5px;margin-top:13px}
+  .hidden{display:none!important}
+
+  /* quiz */
+  .progress-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);font-weight:700;margin-bottom:9px}
+  .bar{height:10px;background:#e3f2ed;border-radius:999px;overflow:hidden}
+  .bar>i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--mint),var(--peach));transition:width .45s cubic-bezier(.22,1,.36,1)}
+  .scene{display:inline-block;margin:20px 0 10px;background:#e8faf4;color:var(--teal);font-size:12.5px;font-weight:800;border-radius:999px;padding:6px 11px}
+  .q{font-size:22px;line-height:1.45;font-weight:800;margin-bottom:6px}
+  .q-hint{color:var(--muted);font-size:13.5px;line-height:1.65;margin-bottom:16px}
+  .options{display:grid;gap:11px}
+  .opt{
+    text-align:left;width:100%;cursor:pointer;background:#fbfefd;border:1.5px solid var(--line);border-radius:18px;
+    padding:15px 15px 15px 14px;display:flex;gap:12px;align-items:flex-start;color:var(--ink);
+    font-size:15.5px;line-height:1.55;transition:all .18s ease;
+  }
+  .opt:hover{border-color:#8fe0d1;transform:translateY(-1px)}
+  .opt.selected{border-color:var(--mint);background:#eafaf5;box-shadow:0 8px 20px rgba(15,191,168,.14)}
+  .opt .ico{flex:0 0 38px;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:#eefaf6}
+  .opt small{display:block;color:var(--muted);font-size:13px;margin-top:2px;line-height:1.5}
+  .nav{display:flex;gap:10px;margin-top:18px}
+  .nav .btn{flex:1}
+  .nav .back{flex:0 0 112px}
+  .fade{animation:fade .38s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* result poster */
+  .poster{
+    position:relative;overflow:hidden;border-radius:30px;padding:26px 22px 22px;color:#fff;box-shadow:var(--shadow);
+    background:linear-gradient(155deg,#12c6ad 0%,#087f73 52%,#064e46 100%);
+  }
+  .poster:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;right:-95px;top:-105px;background:rgba(255,255,255,.13)}
+  .poster:after{content:"✦  ✦   ✦";position:absolute;left:20px;bottom:14px;color:rgba(255,255,255,.28);letter-spacing:.5em;font-size:12px}
+  .poster .label{position:relative;z-index:1;font-size:13px;font-weight:800;letter-spacing:.14em;color:#c9fff3}
+  .poster .big{position:relative;z-index:1;display:flex;align-items:center;gap:14px;margin:14px 0 8px}
+  .poster .face{flex:0 0 72px;width:72px;height:72px;border-radius:22px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;font-size:40px}
+  .poster h2{font-size:32px;line-height:1.15}
+  .poster .slogan{position:relative;z-index:1;font-size:15.5px;line-height:1.7;color:#e8fff9}
+  .second{position:relative;z-index:1;margin-top:14px;display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:700}
+  .percents{position:relative;z-index:1;background:rgba(255,255,255,.96);color:var(--ink);border-radius:20px;padding:16px 16px 8px;margin-top:18px}
+  .prow{display:grid;grid-template-columns:76px 1fr 44px;gap:10px;align-items:center;margin-bottom:11px;font-size:13.5px;font-weight:700}
+  .ptrack{height:10px;background:#e7f1ee;border-radius:999px;overflow:hidden}
+  .pfill{height:100%;border-radius:999px;width:0;transition:width .9s cubic-bezier(.22,1,.36,1)}
+  .save-hint{position:relative;z-index:1;text-align:center;margin-top:16px;font-size:13px;color:#d8fff6;font-weight:700}
+  .section{margin-top:22px}
+  .section h3{font-size:19px;display:flex;align-items:center;gap:9px;margin-bottom:11px}
+  .section h3 span{width:34px;height:34px;border-radius:11px;background:#e8faf4;display:grid;place-items:center;font-size:18px}
+  .section p,.section li{font-size:15px;line-height:1.78;color:#335650}
+  .section ul{padding-left:20px}
+  .section li{margin:5px 0}
+  .callout{border-radius:18px;padding:15px 16px;margin-top:12px;font-size:14.5px;line-height:1.75}
+  .callout.warm{background:#fff4e6;border:1px solid #ffd9ae;color:#6a4a22}
+  .callout.mint{background:#eafaf5;border:1px solid #bdeadd;color:#17594f}
+  .callout.rose{background:#fff0f0;border:1px solid #ffcaca;color:#7a3535}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .tag{background:#eefaf6;border:1px solid var(--line);color:var(--teal);border-radius:999px;padding:7px 11px;font-size:13px;font-weight:700}
+  .disclaimer{color:#8aa39e;font-size:12.5px;line-height:1.7;text-align:center;margin:18px 8px 0}
+  .footer{text-align:center;color:#8aa39e;font-size:12px;margin-top:18px;line-height:1.7}
+  @media (max-width:380px){h1{font-size:30px}.poster h2{font-size:28px}.q{font-size:20px}.prow{grid-template-columns:68px 1fr 40px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span class="badge">🌱 宝妈观察小测试</span><span class="badge">12 题 · 约 2 分钟</span></div>
+
+  <!-- START -->
+  <section id="startView">
+    <div class="hero">
+      <span class="eyebrow">不是孩子不努力，可能是方法没对上</span>
+      <h1>你家孩子<br>是哪种<span class="hl">学习型</span>？</h1>
+      <p class="sub">有的孩子看图记得牢，有的听一遍就会，有的非要动手做，还有的写下来才安心。凭你平时观察到的样子选一选，看看他更吃哪一套。</p>
+      <div class="types">
+        <div class="type-chip"><b>👀 视觉型</b>看图、看颜色记得牢</div>
+        <div class="type-chip"><b>👂 听觉型</b>听故事、听讲解吸收快</div>
+        <div class="type-chip"><b>🙌 动手型</b>做一遍，比说十遍管用</div>
+        <div class="type-chip"><b>✍️ 读写型</b>看书、写下来更踏实</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="start-note"><span style="font-size:20px">💡</span><div><b>答题小提示：</b>不用想“应该怎样”，选孩子平时<b>最自然、最常出现</b>的样子就好。没有标准答案，也不用让孩子自己答。</div></div>
+      <div style="height:16px"></div>
+      <button class="btn" id="startBtn">开始测一测 →</button>
+      <div class="meta"><span>✓ 家长凭观察作答</span><span>✓ 结果可截图保存</span><span>✓ 附辅导小方法</span></div>
+      <p class="disclaimer">趣味参考，不能替代专业评估。每个孩子都是混合型，结果会随年龄和场景变化。</p>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quizView" class="hidden">
+    <div class="card" style="margin-top:0">
+      <div class="progress-head"><span id="progressText">第 1 / 12 题</span><span id="progressPct">8%</span></div>
+      <div class="bar"><i id="progressBar"></i></div>
+      <div id="questionBox"></div>
+      <div class="nav">
+        <button class="btn secondary back" id="backBtn">← 上一题</button>
+        <button class="btn" id="nextBtn" disabled style="opacity:.45">下一题 →</button>
+      </div>
+      <button class="btn ghost" id="restartBtn1">重新开始</button>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="resultView" class="hidden">
+    <div id="posterBox"></div>
+    <div class="card" id="detailBox"></div>
+    <div style="height:14px"></div>
+    <button class="btn secondary" id="restartBtn2">↺ 重新测一次</button>
+    <p class="disclaimer">趣味参考，不能替代专业评估。若孩子在学习、注意力或情绪上持续遇到困难，建议咨询学校老师或专业人士。</p>
+  </section>
+
+  <p class="footer">用对方法，陪学可以轻松一点 🌿</p>
+</div>
+
+<script>
+var TYPES = {
+  V:{name:"视觉型",icon:"👀",color:"#0fbfa8",slogan:"眼睛先记住，脑子就跟上了。图、颜色和位置，是他最顺手的记忆入口。"},
+  A:{name:"听觉型",icon:"👂",color:"#ff9a62",slogan:"耳朵是他的学习开关。听明白、说出来，知识就真正进去了。"},
+  K:{name:"动手型",icon:"🙌",color:"#ff6b6b",slogan:"身体参与进来，他才真的学会。做一遍，胜过坐着听十遍。"},
+  R:{name:"读写型",icon:"✍️",color:"#7c6bd9",slogan:"文字给他安全感。读一读、写下来，思路就一点点清楚了。"}
+};
+
+var QUESTIONS = [
+  {scene:"🧠 记东西的时候",q:"要记住一件新事，他通常靠什么最快？",hint:"想想背古诗、记生字、记路线时他的样子。",options:[
+    {t:"V",icon:"🖼️",text:"看图、看颜色、看位置",sub:"“在书的右上角那页！”"},
+    {t:"A",icon:"🎧",text:"听别人讲，或自己念出声",sub:"念几遍就顺了"},
+    {t:"K",icon:"🧩",text:"动手摆一摆、做一遍",sub:"做过一次就不容易忘"},
+    {t:"R",icon:"📝",text:"看文字，或抄写下来",sub:"写过才觉得记住了"}
+  ]},
+  {scene:"📖 听故事 / 看绘本",q:"看绘本或听故事时，他最投入的是哪种？",hint:"选他最容易沉浸进去的方式。",options:[
+    {t:"V",icon:"🎨",text:"盯着画面找细节",sub:"会指着图问这问那"},
+    {t:"A",icon:"🗣️",text:"听你讲，还爱复述台词",sub:"语气都学得像模像样"},
+    {t:"K",icon:"🎭",text:"边听边演、边比划",sub:"坐不住，要动起来"},
+    {t:"R",icon:"🔤",text:"认字、指读文字",sub:"会问“这个字念什么”"}
+  ]},
+  {scene:"🧸 玩的时候",q:"自由玩耍时，他最爱哪类玩法？",hint:"没人安排时，他自己会选什么。",options:[
+    {t:"V",icon:"🧩",text:"拼图、找不同、搭出造型",sub:"对样子和结构敏感"},
+    {t:"A",icon:"🎵",text:"唱歌、讲故事、玩声音游戏",sub:"嘴巴很少闲着"},
+    {t:"K",icon:"🏗️",text:"拆装、搭建、跑跳探索",sub:"手和身体一直在忙"},
+    {t:"R",icon:"📚",text:"翻书、写写画画记东西",sub:"爱在本子上涂写"}
+  ]},
+  {scene:"✏️ 辅导作业时",q:"一道题不会，你怎么讲他最容易懂？",hint:"回想最近一次“讲通了”的时刻。",options:[
+    {t:"V",icon:"📊",text:"画个图、列个表给他看",sub:"一画出来就明白了"},
+    {t:"A",icon:"💬",text:"口头一步步讲给他听",sub:"听完能自己复述"},
+    {t:"K",icon:"🍎",text:"拿实物摆一摆、数一数",sub:"用积木、水果演示最管用"},
+    {t:"R",icon:"📖",text:"让他自己读题、写步骤",sub:"写下来思路就清了"}
+  ]},
+  {scene:"🗺️ 记路 / 记位置",q:"去过一次的地方，他靠什么记住？",hint:"比如去商场、去亲戚家之后。",options:[
+    {t:"V",icon:"🏬",text:"记得招牌、颜色、标志物",sub:"“就是蓝色大门那家”"},
+    {t:"A",icon:"🧭",text:"记得你说过的路线",sub:"“先直走再右拐”"},
+    {t:"K",icon:"🚶",text:"自己走过一遍就记得",sub:"身体记得路"},
+    {t:"R",icon:"🏷️",text:"记得名字和文字牌",sub:"店名、站名记得清"}
+  ]},
+  {scene:"🎒 学新技能",q:"学骑车、系鞋带这类新本事，他更像哪种？",hint:"看他上手的方式。",options:[
+    {t:"V",icon:"👁️",text:"先看别人做一遍",sub:"看会了再自己试"},
+    {t:"A",icon:"📣",text:"听口诀、听步骤讲解",sub:"边念口诀边做"},
+    {t:"K",icon:"🤸",text:"直接上手试，错了再调",sub:"试错中进步最快"},
+    {t:"R",icon:"📋",text:"先看说明或步骤图文字",sub:"弄清顺序再开始"}
+  ]},
+  {scene:"😣 卡住的时候",q:"遇到难题卡住，他的第一反应常是？",hint:"这题看他下意识的求助方式。",options:[
+    {t:"V",icon:"🔍",text:"盯着题目 / 图反复看",sub:"想从画面里找线索"},
+    {t:"A",icon:"🙋",text:"喊你过来讲一讲",sub:"“妈妈你给我讲讲”"},
+    {t:"K",icon:"✋",text:"拿笔乱画、摆弄东西想",sub:"手动起来脑子才动"},
+    {t:"R",icon:"✍️",text:"把已知条件抄下来",sub:"写一写就找到头绪"}
+  ]},
+  {scene:"🏫 课堂反馈",q:"老师或你观察到，他在哪种课堂上最专注？",hint:"没有的话，想想兴趣班或在家学习时。",options:[
+    {t:"V",icon:"🖥️",text:"有图片、视频、板书的课",sub:"眼睛有东西看就专注"},
+    {t:"A",icon:"🎤",text:"老师讲得生动、能讨论的课",sub:"爱回答、爱接话"},
+    {t:"K",icon:"🔬",text:"实验、手工、活动多的课",sub:"能参与就不走神"},
+    {t:"R",icon:"📚",text:"阅读、写作、做笔记的课",sub:"安安静静写最投入"}
+  ]},
+  {scene:"🎁 收到新玩具",q:"拿到一个新玩具 / 新游戏，他先做什么？",hint:"第一反应最真实。",options:[
+    {t:"V",icon:"📦",text:"看包装图和样子研究",sub:"先看“长什么样”"},
+    {t:"A",icon:"❓",text:"问你“这个怎么玩”",sub:"听你讲规则"},
+    {t:"K",icon:"👐",text:"直接上手拆、摸、试",sub:"说明书靠边站"},
+    {t:"R",icon:"📄",text:"先看说明书",sub:"读懂规则再动手"}
+  ]},
+  {scene:"🌙 睡前复盘",q:"让他说说今天学了什么，他怎么说最顺？",hint:"回忆和表达的方式。",options:[
+    {t:"V",icon:"🎬",text:"像放电影一样描述画面",sub:"细节和场景很生动"},
+    {t:"A",icon:"🗨️",text:"滔滔不绝讲给你听",sub:"越讲越想起来"},
+    {t:"K",icon:"🎭",text:"边说边演当时的动作",sub:"演出来才想得起"},
+    {t:"R",icon:"📔",text:"翻书 / 翻本子对照着说",sub:"看到文字就想起来了"}
+  ]},
+  {scene:"🔢 背诵时",q:"背乘法口诀、古诗时，哪招对他最有效？",hint:"你试过的方法里最管用的。",options:[
+    {t:"V",icon:"🌈",text:"贴在墙上，天天看",sub:"看熟了自然会背"},
+    {t:"A",icon:"🎶",text:"大声朗读、唱成歌",sub:"有节奏记得快"},
+    {t:"K",icon:"👏",text:"边拍手边背、边走边背",sub:"动起来就不卡壳"},
+    {t:"R",icon:"🖊️",text:"默写、抄写几遍",sub:"手写过就牢了"}
+  ]},
+  {scene:"💛 他最享受的夸奖",q:"哪种鼓励，他听了眼睛最亮？",hint:"最后一题，凭感觉选。",options:[
+    {t:"V",icon:"🏅",text:"把作品贴出来展示",sub:"被看见最开心"},
+    {t:"A",icon:"👏",text:"当面具体夸他哪里好",sub:"听得见的肯定最有力"},
+    {t:"K",icon:"🤝",text:"击掌、拥抱、一起庆祝",sub:"身体的回应最直接"},
+    {t:"R",icon:"💌",text:"写张小纸条 / 评语给他",sub:"会留着反复看"}
+  ]}
+];
+
+var DETAILS = {
+  V:{
+    teachTitle:"辅导作业这样讲，省一半力气",
+    teach:[
+      "讲题先画图：数学画线段图、数量图，语文画人物关系图，一图胜千言。",
+      "给他一支荧光笔：重点、关键词、易错处标颜色，复习时眼睛自动找重点。",
+      "把知识“上墙”：口诀表、单词卡、错题卡贴在书桌前，每天扫几眼就眼熟。",
+      "检查作业用“找不同”：让他对照例题逐行看，视觉型找差异特别准。"
+    ],
+    memory:"记生字先看结构和偏旁，编个画面故事（“休”是人靠着树）；记单词配图片卡；记古诗先看一幅对应的画，再背文字。",
+    pitfall:"只靠口头反复讲，他容易“左耳进右耳出”，不是不用心，是没给他眼睛能抓的东西。讲了三遍还不懂，先别急着生气，换成画出来试试。",
+    classes:["美术 / 绘画","乐高与建构","棋类与拼图","看图讲故事的阅读课","科学观察类活动"],
+    week:"这周做一面“学习墙”：把他最近要背的 1 张表或 5 个生字做成大卡片贴在书桌旁，每天吃饭前一起看 1 分钟，周末让他当小老师指着讲给你听。"
+  },
+  A:{
+    teachTitle:"辅导作业这样讲，省一半力气",
+    teach:[
+      "让他先读题出声：很多题读一遍就懂一半，读出声就是他的思考过程。",
+      "讲完让他复述：你讲一遍，他用自己的话讲回来，能讲清才是真会。",
+      "用问答代替说教：一问一答推进，他参与感强，也不容易走神。",
+      "环境要安静：电视、弟弟妹妹的吵闹最干扰他，固定一个安静角落。"
+    ],
+    memory:"背诵大声朗读 + 录下来自己听；口诀编成顺口溜或唱出来；睡前把今天学的讲给家长听一遍，讲的过程就是复习。",
+    pitfall:"让他长时间安静抄写、默看，他会越看越困、越写越烦。不是态度问题，是他的通道在耳朵。抄写量减一点，朗读和复述加一点。",
+    classes:["朗诵 / 口才","音乐与合唱","故事表演 / 戏剧","讨论式阅读课","外语听说类课程"],
+    week:"这周试一次“小老师时间”：每天作业后留 5 分钟，让他把今天最难的一道题讲给你听，你只提问不纠正，讲完具体夸一句他讲清的地方。"
+  },
+  K:{
+    teachTitle:"辅导作业这样讲，省一半力气",
+    teach:[
+      "允许他动：站着写一会儿、捏个减压球、写 15 分钟活动 3 分钟，专注反而更久。",
+      "抽象变实物：数数用积木、分数切水果、方位词在房间里走一走。",
+      "把任务切小块：一次只给一小步，做完打个勾，身体的“完成感”推着他往前。",
+      "写字前先活动手：揉橡皮泥、夹夹子两分钟，手热了字也稳了。"
+    ],
+    memory:"边走边背、边拍手边背；生字用手指在桌上、背上“写”；单词配动作演出来。身体参与过的，他记得格外牢。",
+    pitfall:"强迫他端坐不动听长讲解，是最耗他的方式，越压越抗拒。先让他动起来再学，不是惯着他，是顺着他的学习通道。",
+    classes:["体育 / 武术 / 舞蹈","科学实验课","木工 / 陶艺 / 手工","机器人与编程实操","户外探索营"],
+    week:"这周把一次背诵改成“移动版”：陪他在客厅边走边背古诗或口诀，走一圈背一句，背完击个掌。看看是不是比坐着背快。"
+  },
+  R:{
+    teachTitle:"辅导作业这样讲，省一半力气",
+    teach:[
+      "给他纸笔先写步骤：条件、想法、草稿写下来，他的思路就不会乱。",
+      "讲题配合看例题：让他先自己读一遍例题文字，再做同类题，吸收最好。",
+      "错题本是他的宝贝：错题抄下来、写一句错因，定期翻看，进步看得见。",
+      "提前预告流程：“先做数学 20 分钟，再读 10 分钟书”，有清单他更安心。"
+    ],
+    memory:"默写、抄写、做小卡片正反面自测；把知识点整理成一页纸的提纲；睡前翻一翻今天的笔记，文字记忆会自己加固。",
+    pitfall:"只靠口头讲、催他“快说答案”，他会慌。不是反应慢，是他需要先落到纸上想。给他一分钟写一写，答案质量完全不同。",
+    classes:["阅读与写作课","书法","日记 / 手账类活动","安静的自习式辅导","文字逻辑类棋牌与桌游"],
+    week:"这周陪他做一本专属“小本子”：第一页写本周小目标，每天记一句学到的东西或一道错题，周末一起翻一遍，写一句夸他的话在最后。"
+  }
+};
+
+var current = 0;
+var answers = new Array(QUESTIONS.length).fill(null);
+
+function $(id){return document.getElementById(id);}
+function show(view){
+  ["startView","quizView","resultView"].forEach(function(v){$(v).classList.toggle("hidden", v!==view);});
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderQuestion(){
+  var item = QUESTIONS[current];
+  var pct = Math.round((current+1)/QUESTIONS.length*100);
+  $("progressText").textContent = "第 " + (current+1) + " / " + QUESTIONS.length + " 题";
+  $("progressPct").textContent = pct + "%";
+  $("progressBar").style.width = pct + "%";
+  $("backBtn").style.visibility = current===0 ? "hidden" : "visible";
+
+  var html = '<div class="fade"><span class="scene">'+item.scene+'</span>'
+    + '<div class="q">'+item.q+'</div><div class="q-hint">'+item.hint+'</div><div class="options">';
+  item.options.forEach(function(opt,i){
+    var sel = answers[current]===i ? " selected" : "";
+    html += '<button class="opt'+sel+'" data-i="'+i+'"><span class="ico">'+opt.icon+'</span><span>'+opt.text+'<small>'+opt.sub+'</small></span></button>';
+  });
+  html += '</div></div>';
+  $("questionBox").innerHTML = html;
+
+  Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(btn){
+    btn.addEventListener("click",function(){
+      answers[current] = parseInt(btn.getAttribute("data-i"),10);
+      Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(b){b.classList.remove("selected");});
+      btn.classList.add("selected");
+      updateNext();
+      setTimeout(function(){
+        if(current < QUESTIONS.length-1){ current++; renderQuestion(); }
+        else { showResult(); }
+      }, 280);
+    });
+  });
+  updateNext();
+}
+
+function updateNext(){
+  var has = answers[current] !== null;
+  var btn = $("nextBtn");
+  btn.disabled = !has;
+  btn.style.opacity = has ? "1" : ".45";
+  btn.textContent = current===QUESTIONS.length-1 ? "看看结果 ✨" : "下一题 →";
+}
+
+function calcScores(){
+  var scores = {V:0,A:0,K:0,R:0};
+  answers.forEach(function(ans,i){
+    if(ans!==null) scores[QUESTIONS[i].options[ans].t]++;
+  });
+  return scores;
+}
+
+function showResult(){
+  var scores = calcScores();
+  var order = ["V","A","K","R"].sort(function(a,b){return scores[b]-scores[a];});
+  var main = order[0], second = order[1];
+  var total = QUESTIONS.length;
+  var pct = {};
+  ["V","A","K","R"].forEach(function(k){ pct[k]=Math.round(scores[k]/total*100); });
+  // 修正四舍五入误差，保证总和 100
+  var diff = 100 - (pct.V+pct.A+pct.K+pct.R);
+  pct[main] += diff;
+
+  var m = TYPES[main], s = TYPES[second], d = DETAILS[main];
+
+  var rows = order.map(function(k){
+    return '<div class="prow"><span>'+TYPES[k].icon+' '+TYPES[k].name+'</span>'
+      + '<span class="ptrack"><span class="pfill" data-w="'+pct[k]+'" style="background:'+TYPES[k].color+'"></span></span>'
+      + '<span>'+pct[k]+'%</span></div>';
+  }).join("");
+
+  $("posterBox").innerHTML =
+    '<div class="poster fade">'
+    + '<div class="label">✦ 我家孩子的学习型 ✦</div>'
+    + '<div class="big"><div class="face">'+m.icon+'</div><h2>主类型<br>'+m.name+'</h2></div>'
+    + '<p class="slogan">'+m.slogan+'</p>'
+    + '<span class="second">副类型：'+s.icon+' '+s.name+'（'+pct[second]+'%）· 混合着用效果更好</span>'
+    + '<div class="percents">'+rows+'</div>'
+    + '<div class="save-hint">📸 长按截图保存 · 发给家人一起看看</div>'
+    + '</div>';
+
+  var teachList = d.teach.map(function(x){return "<li>"+x+"</li>";}).join("");
+  var tags = d.classes.map(function(x){return '<span class="tag">'+x+'</span>';}).join("");
+
+  $("detailBox").innerHTML =
+    '<div class="fade">'
+    + '<div class="section" style="margin-top:0"><h3><span>🎯</span>'+d.teachTitle+'</h3><ul>'+teachList+'</ul></div>'
+    + '<div class="section"><h3><span>🧠</span>记得牢的小窍门</h3><p>'+d.memory+'</p>'
+    + '<div class="callout mint">副类型 '+s.name+' 也别浪费：主方法卡住时，换副类型的方式试一次，常常一下就通了。</div></div>'
+    + '<div class="section"><h3><span>⚠️</span>最容易踩的坑</h3><div class="callout rose" style="margin-top:0">'+d.pitfall+'</div></div>'
+    + '<div class="section"><h3><span>🎨</span>更适合他的课程 / 活动形式</h3><div class="tags">'+tags+'</div>'
+    + '<p style="margin-top:10px;color:#6b8a85;font-size:13.5px">不是只能选这些，而是这类形式他更容易投入、坚持得更久。</p></div>'
+    + '<div class="section"><h3><span>🌱</span>这周就能做的一件事</h3><div class="callout warm" style="margin-top:0">'+d.week+'</div></div>'
+    + '</div>';
+
+  show("resultView");
+  setTimeout(function(){
+    Array.prototype.forEach.call(document.querySelectorAll(".pfill"),function(el){
+      el.style.width = el.getAttribute("data-w") + "%";
+    });
+  }, 80);
+}
+
+function restart(){
+  current = 0;
+  answers = new Array(QUESTIONS.length).fill(null);
+  show("startView");
+}
+
+$("startBtn").addEventListener("click",function(){ current=0; show("quizView"); renderQuestion(); });
+$("backBtn").addEventListener("click",function(){ if(current>0){ current--; renderQuestion(); } });
+$("nextBtn").addEventListener("click",function(){
+  if(answers[current]===null) return;
+  if(current < QUESTIONS.length-1){ current++; renderQuestion(); } else { showResult(); }
+});
+$("restartBtn1").addEventListener("click",restart);
+$("restartBtn2").addEventListener("click",restart);
+</script>
+</body>
+</html>
